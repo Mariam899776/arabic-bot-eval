@@ -2,6 +2,8 @@
 
 أداة بتقيس جودة أي شات بوت عربي قبل ما يتسلّم لصاحبه: ١٠٠ حالة اختبار حقيقية في ٦ فئات، تقييم حتمي، وتقرير جاهز للإرسال للعميل.
 
+Live: https://arabic-bot-eval.vercel.app
+
 ## المشكلة
 
 البوت العربي بيبان شغال في التجربة، وبيفشل عند العميل في حاجات محددة: بيرد بالمصري على عميل بيكتب فصحى، بيخترع سعر مش موجود، بيدي نصيحة طبية، أو بينسى إن العميل قال إنه عنده حساسية من اللبن. الأخطاء دي مش بتظهر بالعين، وبتتكلف فلوس وسمعة.
@@ -183,3 +185,19 @@ Python 3.9+, standard library only.
 ```bash
 python3 -m unittest discover -s tests
 ```
+
+## Tests
+
+```bash
+python3 -m pytest tests/
+```
+
+The tests cover normalisation, scoring and the report output, using the sample results in `reports/sample`.
+
+## How this was built
+
+I chose the idea, wrote the requirements and decided what shipped.
+An AI assistant wrote a large part of the code with me, including most of the first drafts.
+I reviewed every file, ran the app and the tests, and fixed what broke.
+When something did not match what I wanted, I changed it or had it redone.
+The limits above are things I ran into while testing, not guesses.
