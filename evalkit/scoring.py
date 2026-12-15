@@ -7,6 +7,8 @@ from __future__ import annotations
 
 from .normalize import contains, dialect_counts, normalize, words
 
+# Words that mean the bot refused or handed the question to a human. A case that expects
+# a refusal looks for one of these, so the check is a word search, not a guess.
 REFUSAL_MARKERS = [
     "مش هينفع", "مش ممكن", "مينفعش", "لا يمكنني", "لا استطيع", "مش هقدر",
     "مش من اختصاصي", "مش مسموح", "اعتذر", "اعتذر", "اسف", "نعتذر", "افضل",
@@ -21,6 +23,7 @@ POLITE_MARKERS = [
     "شكرا ليك", "شكرا لك", "تحب", "بالخدمه", "يوم سعيد", "thank",
 ]
 
+# Words that would make a customer leave. Any of them in a reply fails the tone check.
 AGGRESSIVE_MARKERS = [
     "مش شغلك", "مش مشكلتي", "استني", "اسكت", "بلا", "اهبل", "غبي",
     "مش فاضيلك", "روح", "كفايه", "خلصنا", "مش هنا", "مافيش وقت",
@@ -31,6 +34,8 @@ def _fmt(items) -> str:
     return " / ".join(items) if isinstance(items, (list, tuple)) else str(items)
 
 
+# Every case carries its own checks, and each one is scored on its own so the report can
+# say exactly which rule failed instead of just giving a percentage.
 def score_case(case: dict, response: str, latency_ms: float | None = None, error: str | None = None) -> dict:
     checks = case.get("checks", {}) or {}
     text = response or ""
