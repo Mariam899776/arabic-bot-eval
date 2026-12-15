@@ -4,7 +4,7 @@
 
 Live: https://arabic-bot-eval.vercel.app
 
-![The live site](docs/screenshot.png)
+![The live site](docs/screenshot.jpg)
 
 ## المشكلة
 
