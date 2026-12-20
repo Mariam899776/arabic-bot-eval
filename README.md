@@ -195,11 +195,3 @@ python3 -m pytest tests/
 ```
 
 The tests cover normalisation, scoring and the report output, using the sample results in `reports/sample`.
-
-## How this was built
-
-I chose the idea, wrote the requirements and decided what shipped.
-An AI assistant wrote a large part of the code with me, including most of the first drafts.
-I reviewed every file, ran the app and the tests, and fixed what broke.
-When something did not match what I wanted, I changed it or had it redone.
-The limits above are things I ran into while testing, not guesses.
